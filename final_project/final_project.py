@@ -157,34 +157,12 @@ def calculate_offset(lines, frame_width):
     if lines is None or len(lines) == 0:
         return 0
 
-    center_x = frame_width / 2
-    left_pts, right_pts = [], []
+    # 黑線左右兩個邊緣的中點 = 黑線中心
+    mids   = [(x1 + x2) / 2 for x1, y1, x2, y2 in lines[:,0]]
+    line_x = (min(mids) + max(mids)) / 2
 
-    # 分組並收集中點
-    for x1, y1, x2, y2 in lines[:,0]:
-        mx, my = (x1 + x2) / 2, (y1 + y2) / 2
-        if mx < center_x:
-            left_pts .append((mx, my))
-        else:
-            right_pts.append((mx, my))
-
-    # 決定 left區, right
-    if left_pts and right_pts:
-        # 取各自最靠近底部(最大my)的那條
-        left_x  = max(left_pts,  key=lambda p: p[1])[0]
-        right_x = max(right_pts, key=lambda p: p[1])[0]
-    elif left_pts:
-        left_x  = max(left_pts, key=lambda p: p[1])[0]
-        right_x = frame_width
-    elif right_pts:
-        left_x  = 0
-        right_x = max(right_pts, key=lambda p: p[1])[0]
-    else:
-        return 0
-
-    # 算中心偏移
-    lane_center = (left_x + right_x) / 2
-    return lane_center - center_x
+    # 黑線在右 → 負值 → 右轉；黑線在左 → 正值 → 左轉
+    return frame_width / 2 - line_x
 
 
 def arrow_direction(img, max_area = MAX_AREA,min_area=MIN_AREA):
