@@ -4,7 +4,7 @@
 
 *The real car on its black-tape track, 20 May 2025 (Raspberry Pi + Arduino).*
 
-final_project.py : 
+final_project/final_project.py : 
 
 i. Use fuzzy control with two parameters:
     • the offset between the black line and the center of the camera
